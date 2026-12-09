@@ -1,0 +1,226 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self'; worker-src 'self'; manifest-src 'self'; img-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nível de Campo</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nível de Campo"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#113C3C">
+<style>
+:root{font:16px/1.5 "Segoe UI",Arial,sans-serif;color:#163739;background:#f3f4ee}*{box-sizing:border-box}body{margin:0}header{background:#113c3c;color:white;padding:22px max(5vw,20px);display:flex;align-items:center;justify-content:space-between}header strong{font-size:23px}header small{color:#dbe6d7}main{max-width:1250px;margin:auto;padding:25px 20px 60px}nav,.row,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{border-bottom:1px solid #bfcac0;margin-bottom:24px;padding-bottom:10px}button,select,input{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #a6b8ae;background:white;color:inherit}button{cursor:pointer;font-weight:600}button:hover{background:#e5eee4}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #c88722}button.active,button.primary{background:#165a4b;color:white;border-color:#165a4b}button:disabled{opacity:.45;cursor:default}label{display:grid;font-weight:600;font-size:14px;gap:4px}input{max-width:100%}h1{font-size:30px;letter-spacing:-.7px;margin:0}h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:5px 0}p{margin:7px 0 15px}.panel,.card{border:1px solid #cdd6ca;background:white;border-radius:12px;padding:18px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.grid .card{margin:0}.value{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;color:#115545}.sub{font-size:14px;color:#47605a}.spread{justify-content:space-between}.hint{background:#fff4d9;color:#684914;padding:9px 13px;border-radius:6px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:8px 11px;border-bottom:1px solid #dde3db}th{background:#ecf1e9}th:first-child,td:first-child{text-align:left}.controls{align-items:end;margin:12px 0}.controls input{width:155px}.controls input.wide{width:220px}svg{width:100%;min-width:590px;display:block}details{margin:12px 0}summary{cursor:pointer;font-weight:600}.result{font-weight:700;color:#126351}#alert:not(:empty){padding:10px;background:#fff0cf;margin-bottom:12px;border-left:4px solid #ad7111}footer{margin-top:18px;color:#47605a}section[hidden]{display:none}@media(max-width:680px){main{padding:16px 10px}.grid{grid-template-columns:1fr}.grid .card{padding:10px}.panel{padding:12px}h1{font-size:23px}header{padding:14px}.value{font-size:20px}}@media print{header,nav,button,.noprint,#alert,footer{display:none}.panel{break-inside:avoid}body{background:white}main{padding:0;max-width:none}details{display:none}}
+
+#cards .nail{background:#173e50;color:white;border:2px solid #173e50}.nail h3{font-size:19px}.nail-value{display:block;color:#ffe58b;font-size:clamp(30px,4vw,53px);line-height:1.22;font-variant-numeric:tabular-nums}.nail small{color:#e4edf2}#points tbody tr:last-child{background:#edf3f5}#points tbody tr:last-child td:first-child{font-weight:650}#points tbody tr:last-child td:nth-child(2),#points tbody tr:last-child td:last-child{background:#ffe58b;color:#183341;font-weight:800;font-size:21px;box-shadow:inset 0 0 0 2px #936b12}
+
+[hidden]{display:none!important}
+.dlg{position:fixed;inset:0;background:rgba(10,32,32,.55);display:grid;place-items:center;padding:16px;z-index:20}.dlg[hidden]{display:none}.dlg-box{background:white;border-radius:12px;padding:20px;max-width:460px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.3)}#dlgText{white-space:pre-line;font-size:17px;margin:0 0 16px}.dlg-actions{justify-content:flex-end}.dlg-actions button{min-width:110px;min-height:46px}
+.ok{color:#126351}.bad{color:#b3261e}button.undo{border-color:#c9a27a;color:#7a3f12;font-weight:600}
+.mobile-fields{display:none}
+@media screen and (max-width:760px){
+ html{scroll-padding-top:110px}body{overflow-wrap:anywhere}main{padding:8px max(12px,env(safe-area-inset-right)) 40px max(12px,env(safe-area-inset-left));min-width:0}
+ header{padding:12px 16px}header strong{font-size:20px}header small{font-size:12px}
+ nav{position:sticky;top:0;z-index:4;background:#f3f4ee;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px 0;margin-bottom:14px}nav button{padding:5px 1px;font-size:13px;line-height:1.15}
+ button,select,input,summary{min-height:46px}input,select{font-size:16px;width:100%;min-width:0}label,.panel,.card,section,.scroll,.row>*{min-width:0}
+ .panel{padding:13px;margin:12px 0}.controls{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.controls input,.controls input.wide{width:100%}
+ #sec,#niv,#cad,#proj{scroll-margin-top:70px}#sec:not([hidden]){display:flex;flex-direction:column}
+ #sec>.row{order:0}#statusLine{order:1;margin-top:6px}#sec>h2{order:2}#cards{order:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #cards .nail{padding:11px 8px}#cards .nail h3{font-size:15px}#cards .nail-value{font-size:clamp(24px,6vw,38px)}#cards .card:last-child{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:8px 12px;flex-wrap:wrap}#cards .card:last-child small{display:none}
+ #sec>.panel{order:5}#sec>.panel:last-child{order:4}
+ #sec>.spread{display:grid;gap:8px}#sec>.spread>.row{display:grid;grid-template-columns:46px minmax(0,1fr) 46px}
+ .mobile-fields{display:block}#points{display:none}#plot svg{min-width:0}#plot+ .sub{font-size:13px}#mobileData{margin:8px 0}#mobileData div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #dbe4dd}#mobileData dd{margin:0;white-space:nowrap;font-weight:650}
+ #runHistory table,#book table,#runHistory tbody,#book tbody,#runHistory tr,#book tr{display:block;width:100%;white-space:normal}
+ #runHistory thead,#book thead{display:none}#runHistory td,#book td{display:flex;justify-content:space-between;gap:8px;text-align:right}#runHistory td:before,#book td:before{content:attr(data-label);text-align:left;font-size:13px;color:#405951}#book tr+tr,#runHistory tr+tr{margin-top:14px;border-top:3px solid #bdd0c5}
+ details summary{padding:10px 0}.result{margin-top:8px}button,input,select{touch-action:manipulation}
+}
+</style><header><strong>Nível de Campo</strong><small>Caderneta rodoviária · BGS</small></header><main>
+<nav><button data-tab="sec" class="active">Seção de campo</button><button data-tab="niv">Nivelamento</button><button data-tab="cad">Caderneta</button><button data-tab="proj">Projeto</button></nav><div id="alert" role="status" aria-live="polite"></div>
+<section id="sec"><div class="row spread"><div><small id="projectName"></small><h1 id="title"></h1></div><div class="row"><button id="prev" aria-label="Seção anterior">←</button><select id="station" aria-label="Estaca"></select><button id="next" aria-label="Próxima seção">→</button></div></div>
+<p id="statusLine" class="sub"></p><h2>Mira para colocar os pregos</h2><div class="grid" id="cards"></div><div class="panel"><h2>Seção transversal</h2><div class="scroll" id="plot"></div><p class="sub">Marrom: topo acabado · Tracejado: prolongamento teórico · Azul: linha entre pregos · Setas: trena. Escala vertical ampliada.</p><div class="scroll" id="points"></div><div class="mobile-fields"><label>Cotas por ponto<select id="mobilePoint"></select></label><dl id="mobileData"></dl></div></div>
+<div class="panel"><h2>Registrar leitura de campo</h2><div class="controls"><label>Método<select id="method"><option value="mira">Mira no topo da base (m)</option><option value="trena">Trena abaixo da linha (cm)</option><option value="prego">Mira no prego (m)</option></select></label><label>Ponto<select id="point"></select></label><label id="readingLabel">Leitura observada<input id="reading" inputmode="decimal" placeholder="Digite a leitura"></label><button id="saveReading" class="primary">Registrar</button><button id="undoObsSec" class="undo">Apagar última leitura</button></div><div id="preview" class="result"></div></div></section>
+<section id="niv" hidden><h1>Nivelamento geométrico</h1><p id="setupStatus"></p><div id="startGroup" class="panel"><h2>Referência de nível (RN)</h2><div class="controls"><label>Nome da RN<input id="rn" placeholder="Ex.: RN-01"></label><label>Cota da RN (m)<input id="elev" inputmode="decimal"></label><label>Leitura de ré (m)<input id="back" inputmode="decimal"></label><button class="primary" id="start">Registrar RN e abrir estação</button></div><p id="planoPreview" class="result" aria-live="polite"></p></div><div id="activeGroup" hidden><div class="panel"><h2>Mudar o nível de posição</h2><p class="sub">Leia a vante antes da mudança e a nova ré no mesmo ponto estável.</p><div class="controls"><label>Ponto de mudança<input id="pm"></label><label>Vante de mudança (m)<input id="fore" inputmode="decimal"></label><label>Nova ré (m)<input id="newback" inputmode="decimal"></label><button id="move">Registrar mudança</button></div></div><div class="panel"><h2>Fechar em referência conhecida</h2><div class="controls"><label>Referência final<input id="frn"></label><label>Cota conhecida (m)<input id="felev" inputmode="decimal"></label><label>Vante final (m)<input id="ffore" inputmode="decimal"></label><label>Tolerância (± mm)<input id="ftol" inputmode="decimal" value="10"></label><button id="closeRun">Registrar fechamento</button></div></div></div><div id="undoGroup" class="row" hidden><button id="undoRun" class="undo"></button></div><div id="runHistory"></div></section>
+<section id="cad" hidden><div class="row spread"><h1>Caderneta de campo</h1><div class="row"><button id="undoObs" class="undo">Apagar última leitura</button><button id="csv">Exportar CSV</button><button id="print">Imprimir</button></div></div><div class="panel"><div id="book" class="scroll"></div></div></section>
+<section id="proj" hidden><h1>Projeto e arquivos</h1><div class="panel"><h2 id="info"></h2><p id="extent"></p><p>Gabarito aprovado: estaca → crista <b>1,00 m</b>; estaca → ponto de trena <b>1,20 m</b>; prego <b>30 cm</b> acima do prolongamento.</p><p>Conferências de campo: diferença de até <b>0,5 cm</b> do alvo aparece como “Na cota”; diferença acima de <b>10 cm</b> ou leitura de mira acima de <b>4 m</b> pede confirmação antes de registrar; o fechamento é comparado com a tolerância digitada (padrão <b>±10 mm</b>).</p>
+<details><summary>Importar outra nota de serviço (.xlsx)</summary><p>Use o layout da nota ERS-483, com km, distâncias aos pregos, cota de eixo e declividades. A importação confere as cotas e os gabaritos. Exporte a cópia de segurança do projeto atual antes de substituí-lo.</p><input id="xlsx" type="file" accept=".xlsx"></details></div>
+<div class="panel"><h2>Cópia de segurança</h2><p>Os dados ficam neste navegador. Para levar a caderneta a outro aparelho, baixe a cópia JSON e restaure-a no destino. A cópia JSON inclui o projeto, estações, fechamentos e leituras.</p><div class="controls"><button id="backup" class="primary">Baixar cópia JSON</button><label>Restaurar cópia<input type="file" id="restore" accept=".json"></label></div></div></section>
+<footer id="storage"></footer></main><div id="dlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgText"><div class="dlg-box"><p id="dlgText"></p><div class="row dlg-actions"><button id="dlgNo">Cancelar</button><button id="dlgYes" class="primary">OK</button></div></div></div><script id="seed" type="application/json">[{"k":"17+200","l":5.5,"r":5.5,"z":649.658,"il":-2,"ir":-2},{"k":"17+220","l":5.52,"r":5.52,"z":648.791,"il":-1.52,"ir":-2},{"k":"17+240","l":5.6,"r":5.6,"z":647.791,"il":0.38,"ir":-2},{"k":"17+260","l":5.69,"r":5.69,"z":646.658,"il":2.27,"ir":-2.27},{"k":"17+280","l":5.77,"r":5.77,"z":645.391,"il":4.17,"ir":-4.17},{"k":"17+300","l":5.84,"r":5.84,"z":643.991,"il":5.69,"ir":-5.69},{"k":"17+320","l":5.84,"r":5.84,"z":642.458,"il":5.69,"ir":-5.69},{"k":"17+340","l":5.84,"r":5.84,"z":640.858,"il":5.69,"ir":-5.69},{"k":"17+360","l":5.84,"r":5.84,"z":639.258,"il":5.69,"ir":-5.69},{"k":"17+380","l":5.84,"r":5.84,"z":637.742,"il":5.69,"ir":-5.69},{"k":"17+400","l":5.78,"r":5.78,"z":636.392,"il":4.51,"ir":-4.51},{"k":"17+420","l":5.7,"r":5.7,"z":635.21,"il":2.61,"ir":-2.61},{"k":"17+440","l":5.62,"r":5.62,"z":634.196,"il":0.72,"ir":-2},{"k":"17+460","l":5.54,"r":5.54,"z":633.265,"il":-1.18,"ir":-2},{"k":"17+480","l":5.5,"r":5.5,"z":632.333,"il":-2,"ir":-2},{"k":"17+500","l":5.5,"r":5.5,"z":631.402,"il":-2,"ir":-2},{"k":"17+520","l":5.5,"r":5.5,"z":630.471,"il":-2,"ir":-2},{"k":"17+540","l":5.5,"r":5.5,"z":629.54,"il":-2,"ir":-2},{"k":"17+560","l":5.5,"r":5.5,"z":628.615,"il":-2,"ir":-2},{"k":"17+580","l":5.5,"r":5.5,"z":627.826,"il":-2,"ir":-2},{"k":"17+600","l":5.5,"r":5.5,"z":627.226,"il":-2,"ir":-2},{"k":"17+620","l":5.5,"r":5.5,"z":626.815,"il":-2,"ir":-2},{"k":"17+640","l":5.5,"r":5.5,"z":626.594,"il":-2,"ir":-2},{"k":"17+660","l":5.54,"r":5.54,"z":626.562,"il":-0.86,"ir":-2},{"k":"17+680","l":5.62,"r":5.62,"z":626.666,"il":1,"ir":-2},{"k":"17+700","l":5.69,"r":5.69,"z":626.769,"il":2.86,"ir":-2.86},{"k":"17+720","l":5.76,"r":5.76,"z":626.708,"il":4.66,"ir":-4.66},{"k":"17+740","l":5.76,"r":5.76,"z":626.419,"il":4.66,"ir":-4.66},{"k":"17+760","l":5.76,"r":5.76,"z":625.902,"il":4.66,"ir":-4.66},{"k":"17+780","l":5.75,"r":5.75,"z":625.157,"il":4.42,"ir":-4.42},{"k":"17+800","l":5.68,"r":5.68,"z":624.183,"il":2.56,"ir":-2.56},{"k":"17+820","l":5.61,"r":5.61,"z":622.982,"il":0.7,"ir":-2},{"k":"17+840","l":5.53,"r":5.53,"z":621.55,"il":-1.16,"ir":-2},{"k":"17+860","l":5.5,"r":5.5,"z":619.958,"il":-2,"ir":-2},{"k":"17+880","l":5.5,"r":5.5,"z":618.358,"il":-2,"ir":-2},{"k":"17+900","l":5.5,"r":5.5,"z":616.758,"il":-2,"ir":-2},{"k":"17+920","l":5.5,"r":5.5,"z":615.158,"il":-2,"ir":-2},{"k":"17+940","l":5.5,"r":5.5,"z":613.62,"il":-2,"ir":-2},{"k":"17+960","l":5.5,"r":5.5,"z":612.297,"il":-2,"ir":-2},{"k":"17+980","l":5.57,"r":5.57,"z":611.195,"il":-0.5,"ir":-2},{"k":"18+000","l":5.67,"r":5.67,"z":610.314,"il":1.5,"ir":-2},{"k":"18+020","l":5.77,"r":5.77,"z":609.655,"il":3.5,"ir":-3.5},{"k":"18+040","l":5.87,"r":5.87,"z":609.217,"il":5.5,"ir":-5.5},{"k":"18+060","l":5.89,"r":5.89,"z":609.0,"il":6,"ir":-6},{"k":"18+080","l":5.89,"r":5.89,"z":608.998,"il":6,"ir":-6},{"k":"18+100","l":5.89,"r":5.89,"z":609.058,"il":6,"ir":-6},{"k":"18+120","l":5.86,"r":5.86,"z":609.118,"il":5.42,"ir":-5.42},{"k":"18+140","l":5.77,"r":5.77,"z":609.178,"il":3.43,"ir":-3.43},{"k":"18+160","l":5.67,"r":5.67,"z":609.238,"il":1.43,"ir":-2},{"k":"18+180","l":5.57,"r":5.57,"z":609.298,"il":-0.57,"ir":-2},{"k":"18+200","l":5.5,"r":5.5,"z":609.358,"il":-2,"ir":-2},{"k":"18+220","l":5.5,"r":5.5,"z":609.418,"il":-2,"ir":-2},{"k":"18+240","l":5.5,"r":5.5,"z":609.478,"il":-2,"ir":-2},{"k":"18+260","l":5.53,"r":5.53,"z":609.538,"il":-2,"ir":-1.29},{"k":"18+280","l":5.63,"r":5.63,"z":609.598,"il":-2,"ir":0.71},{"k":"18+300","l":5.73,"r":5.73,"z":609.658,"il":-2.71,"ir":2.71},{"k":"18+320","l":5.83,"r":5.83,"z":609.718,"il":-4.71,"ir":4.71},{"k":"18+340","l":5.89,"r":5.89,"z":609.775,"il":-6,"ir":6},{"k":"18+360","l":5.89,"r":5.89,"z":609.808,"il":-6,"ir":6},{"k":"18+380","l":5.89,"r":5.89,"z":609.814,"il":-6,"ir":6},{"k":"18+400","l":5.89,"r":5.89,"z":609.794,"il":-6,"ir":6},{"k":"18+420","l":5.89,"r":5.89,"z":609.747,"il":-6,"ir":6},{"k":"18+440","l":5.87,"r":5.87,"z":609.677,"il":-5.61,"ir":5.61},{"k":"18+460","l":5.77,"r":5.77,"z":609.603,"il":-3.61,"ir":3.61},{"k":"18+480","l":5.68,"r":5.68,"z":609.53,"il":-2,"ir":1.61},{"k":"18+500","l":5.58,"r":5.58,"z":609.456,"il":-2,"ir":-0.39},{"k":"18+520","l":5.5,"r":5.5,"z":609.383,"il":-2,"ir":-2},{"k":"18+540","l":5.5,"r":5.5,"z":609.309,"il":-2,"ir":-2},{"k":"18+560","l":5.5,"r":5.5,"z":609.235,"il":-2,"ir":-2},{"k":"18+580","l":5.5,"r":5.5,"z":609.162,"il":-2,"ir":-2},{"k":"18+600","l":5.5,"r":5.5,"z":609.097,"il":-2,"ir":-2},{"k":"18+620","l":5.5,"r":5.5,"z":609.095,"il":-2,"ir":-2},{"k":"18+640","l":5.5,"r":5.5,"z":609.164,"il":-2,"ir":-2},{"k":"18+660","l":5.5,"r":5.5,"z":609.305,"il":-2,"ir":-2},{"k":"18+680","l":5.5,"r":5.5,"z":609.509,"il":-2,"ir":-2},{"k":"18+700","l":5.51,"r":5.51,"z":609.721,"il":-2,"ir":-1.8},{"k":"18+720","l":5.63,"r":5.63,"z":609.933,"il":-2,"ir":0.98},{"k":"18+740","l":5.75,"r":5.75,"z":610.085,"il":-3.77,"ir":3.77},{"k":"18+760","l":5.82,"r":5.82,"z":610.029,"il":-5.57,"ir":5.57},{"k":"18+780","l":5.82,"r":5.82,"z":609.757,"il":-5.57,"ir":5.57},{"k":"18+800","l":5.82,"r":5.82,"z":609.278,"il":-5.57,"ir":5.57},{"k":"18+820","l":5.78,"r":5.78,"z":608.738,"il":-4.48,"ir":4.48},{"k":"18+840","l":5.66,"r":5.66,"z":608.198,"il":-2,"ir":1.7},{"k":"18+860","l":5.54,"r":5.54,"z":607.658,"il":-2,"ir":-1.09},{"k":"18+880","l":5.5,"r":5.5,"z":607.181,"il":-2,"ir":-2},{"k":"18+900","l":5.5,"r":5.5,"z":606.829,"il":-2,"ir":-2},{"k":"18+920","l":5.5,"r":5.5,"z":606.604,"il":-2,"ir":-2},{"k":"18+940","l":5.5,"r":5.5,"z":606.504,"il":-2,"ir":-2},{"k":"18+960","l":5.5,"r":5.5,"z":606.529,"il":-2,"ir":-2},{"k":"18+980","l":5.5,"r":5.5,"z":606.681,"il":-2,"ir":-2},{"k":"19+000","l":5.5,"r":5.5,"z":606.958,"il":-2,"ir":-2},{"k":"19+020","l":5.5,"r":5.5,"z":607.298,"il":-2,"ir":-2},{"k":"19+040","l":5.5,"r":5.5,"z":607.638,"il":-2,"ir":-2},{"k":"19+060","l":5.5,"r":5.5,"z":607.978,"il":-2,"ir":-1.06},{"k":"19+080","l":5.5,"r":5.5,"z":608.318,"il":-2,"ir":0},{"k":"19+100","l":5.5,"r":5.5,"z":608.625,"il":-2,"ir":1.05},{"k":"19+120","l":5.5,"r":5.5,"z":608.818,"il":-2.11,"ir":2.11},{"k":"19+140","l":5.5,"r":5.5,"z":608.894,"il":-3.17,"ir":3.17},{"k":"19+160","l":5.5,"r":5.5,"z":608.853,"il":-3.17,"ir":3.17},{"k":"19+180","l":5.5,"r":5.5,"z":608.694,"il":-3.17,"ir":3.17},{"k":"19+200","l":5.5,"r":5.5,"z":608.418,"il":-3.17,"ir":3.17},{"k":"19+220","l":5.5,"r":5.5,"z":608.025,"il":-2.54,"ir":2.54},{"k":"19+240","l":5.5,"r":5.5,"z":607.518,"il":-2,"ir":1.49},{"k":"19+260","l":5.5,"r":5.5,"z":606.978,"il":-2,"ir":0.43},{"k":"19+280","l":5.5,"r":5.5,"z":606.438,"il":-2,"ir":-0.63},{"k":"19+300","l":5.5,"r":5.5,"z":605.898,"il":-2,"ir":-1.68},{"k":"19+320","l":5.5,"r":5.5,"z":605.358,"il":-2,"ir":-2},{"k":"19+340","l":5.5,"r":5.5,"z":604.818,"il":-0.64,"ir":-2}]</script><script>'use strict';
+const $=id=>document.getElementById(id), seed=JSON.parse($('seed').textContent), key='nivel.campo.v1.claude', keyAntiga='nivel.campo.v1', fmt=(v,n=3)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:n,maximumFractionDigits:n,useGrouping:false}), esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), now=()=>new Date().toISOString();
+const fresh=(rows,name)=>({version:1,name,rows,idx:0,runs:[],obs:[]});
+// Limites de conferência em campo
+const TOL_COTA_CM=0.5, LIM_DIF_CM=10, MIRA_MAX=4;
+// Preenchidos por nuvem.js quando a página roda publicada no claude.ai
+let baixarNuvem=null, aoGravarNuvem=null;
+// Dentro do aplicativo Android: salva os arquivos em Downloads/NivelDeCampo
+if(window.NivelApp&&typeof window.NivelApp.salvar==='function'){baixarNuvem=async(f,t)=>{const r=window.NivelApp.salvar(f,t);if(r!=='ok')err('Não foi possível salvar o arquivo: '+r);msg('Arquivo '+f+' salvo em Downloads/NivelDeCampo.')};$('print').hidden=true}
+// Janela de confirmação da própria página (confirm() do navegador é bloqueado no claude.ai)
+let respostaDlg=null;
+function perguntar(texto,sim='OK'){if(respostaDlg)respostaDlg(false);$('dlgText').textContent=texto;$('dlgYes').textContent=sim;$('dlg').hidden=false;try{$('dlgYes').focus()}catch{}return new Promise(r=>{respostaDlg=v=>{respostaDlg=null;$('dlg').hidden=true;r(v)}})}
+$('dlgYes').onclick=()=>respostaDlg?.(true);$('dlgNo').onclick=()=>respostaDlg?.(false);
+let state=fresh(seed,'ERS-483 · Entre Rios do Sul – Cruzaltense'), activeTab='sec';
+function err(msg){throw Error(msg)}
+function num(id,nonneg=false){let t=$(id).value.trim();if(!/^[+-]?(?:\d+(?:[.,]\d+)?|[.,]\d+)$/.test(t))err('Informe um número válido em '+$(id).parentElement.textContent.trim()+'.');let x=Number(t.replace(',','.'));if(!Number.isFinite(x)||(nonneg&&x<0))err('Leitura inválida.');return x}
+function name(id){return $(id).value.trim()||err('Preencha a identificação da referência.')}
+function msg(text){$('alert').textContent=text}
+function persist(){state.salvoEm=now();try{localStorage.setItem(key,JSON.stringify(state));$('storage').textContent='Dados salvos neste navegador.'}catch{$('storage').textContent='Gravação local indisponível. Baixe a cópia JSON antes de sair.'}if(aoGravarNuvem)aoGravarNuvem()}
+function act(id,fn){$(id).onclick=async()=>{try{msg('');await fn()}catch(e){msg(e.message)}}}
+const names=['Estaca E','Crista E','Trena E','Eixo','Trena D','Crista D','Estaca D'];
+function section(row){const {l,r,z,il,ir}=row;const xs=[-l,1-l,1.2-l,0,r-1.2,r-1,r],base=xs.map(x=>z+Math.abs(x)*(x<0?il:ir)/100),a=base[0]+.3,b=base[6]+.3;
+return xs.map((x,i)=>{let line=a+(b-a)*(x+l)/(r+l);return {x,z:base[i],line,h:line-base[i]}})}
+function validRows(rows){if(!Array.isArray(rows)||!rows.length||rows.length>25000)err('Quantidade de seções inválida.');let keys=new Set();for(const r of rows){if(!r||typeof r.k!=='string'||!r.k.trim()||keys.has(r.k)||![r.l,r.r,r.z,r.il,r.ir].every(Number.isFinite)||r.l<=1.2||r.r<=1.2)err('Seção inválida ou duplicada.');keys.add(r.k)}}
+function validate(s){if(!s||s.version!==1||typeof s.name!=='string'||!Array.isArray(s.runs)||!Array.isArray(s.obs)||!Number.isInteger(s.idx))err('Cópia incompatível.');validRows(s.rows);if(!s.rows[s.idx])err('Seção inválida.');for(const [i,r] of s.runs.entries()){if(!r||!Array.isArray(r.steps)||!r.steps.length||(!r.end&&i<s.runs.length-1))err('Nivelamento inválido.');for(const [j,st] of r.steps.entries()){if(typeof st.ref!=='string'||![st.z,st.back,st.hi].every(Number.isFinite)||Math.abs(st.z+st.back-st.hi)>1e-7)err('Estação inválida.');if(j>0&&(!Number.isFinite(st.fore)||Math.abs(r.steps[j-1].hi-st.fore-st.z)>1e-7))err('Mudança de estação inválida.')}if(r.end&&(![r.end.z,r.end.fore,r.end.got,r.end.error].every(Number.isFinite)||Math.abs(r.steps.at(-1).hi-r.end.fore-r.end.got)>1e-7||Math.abs(r.end.got-r.end.z-r.end.error)>1e-7||(r.end.tol!=null&&!Number.isFinite(r.end.tol))))err('Fechamento inválido.')}for(const o of s.obs)if(!o||!['mira','trena','prego'].includes(o.method)||![o.actual,o.target,o.delta].every(Number.isFinite)||!names[o.pt])err('Observação inválida.');return s}
+try{const raw=localStorage.getItem(key)??localStorage.getItem(keyAntiga);if(raw)state=validate(JSON.parse(raw))}catch{msg('Não foi possível carregar a sessão anterior. Use sua cópia de segurança.')}
+const lastRun=()=>state.runs.at(-1),run=()=>lastRun()&&!lastRun().end?lastRun():null,setup=()=>run()?.steps.at(-1), row=()=>state.rows[state.idx];
+function table(head,rows){return '<table><thead><tr>'+head.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map((x,i)=>'<td data-label="'+esc(head[i])+'">'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+async function dl(file,text,type){if(baixarNuvem)return baixarNuvem(file,text);
+ // iPhone/iPad: entrega o arquivo pela tela de Compartilhar (salvar em Arquivos, WhatsApp, e-mail)
+ const nav=typeof navigator!=='undefined'?navigator:null,ios=!!nav&&(/iPhone|iPad|iPod/.test(nav.userAgent)||(nav.platform==='MacIntel'&&nav.maxTouchPoints>1));
+ if(ios&&nav.canShare&&typeof File!=='undefined'){const f=new File([text],file,{type});if(nav.canShare({files:[f]})){try{await nav.share({files:[f]})}catch(e){if(e&&e.name==='AbortError')return;throw e}return}}
+ const url=URL.createObjectURL(new Blob([text],{type}));let a=document.createElement('a');a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function options(){let sel=$('station');sel.replaceChildren(...state.rows.map((r,i)=>new Option('km '+r.k,i)));sel.value=state.idx}
+function pts(){let v=$('method').value,indices=v==='trena'?[2,3,4]:v==='prego'?[0,6]:[1,2,3,4,5];$('point').replaceChildren(...indices.map(i=>new Option(names[i],i)));if(v==='mira')$('point').value=3;preview()}
+function draw(p){let span=p[6].x-p[0].x,vw=narrow.matches?400:1000,pad=narrow.matches?34:65,dx=x=>pad+(x-p[0].x)/span*(vw-2*pad),top=Math.max(...p.map(o=>o.line)),bot=Math.min(...p.map(o=>o.z)),dy=z=>50+(top-z)/Math.max(.65,top-bot)*120;
+let line=(x,y,X,Y,c,w=3,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>',lab=(x,y,v,color='#193c3c')=>'<text x="'+x+'" y="'+y+'" fill="'+color+'" text-anchor="middle" font-size="14">'+v+'</text>';
+let el=line(dx(p[0].x),dy(p[0].line),dx(p[6].x),dy(p[6].line),'#235eaa',3);
+p.forEach((o,i)=>{let x=dx(o.x),y=dy(o.z),t=dy(o.line);
+if(i<6)el+=line(x,y,dx(p[i+1].x),dy(p[i+1].z),[0,5].includes(i)?'#777':'#965020',3,[0,5].includes(i)?'6 5':'');
+if(i===0||i===6)el+=line(x,t,x,195,'#765d51')+lab(x,22,'Prego '+(i===0?'E':'D')+(narrow.matches?'':' '+fmt(o.line)));
+if(i===1||i===5)el+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="white" stroke="#965020" stroke-width="2"/>';
+if([2,3,4].includes(i)){let c=i===3?'#166044':'#702694';el+=line(x,t,x,y,c)+line(x-4,t,x+4,t,c)+line(x-4,y,x+4,y,c)+lab(x,218,(narrow.matches?'':names[i]+' · ')+fmt(o.h*100,2)+' cm',c)}});return '<svg viewBox="0 0 '+vw+' 235" role="img" aria-label="Seção transversal com estacas, cristas e leituras">'+el+'</svg>'}
+function render(){mobilePoint();planoPreview();let r=row(),p=section(r),st=setup();$('projectName').textContent=state.name;$('title').textContent='Seção km '+r.k;$('station').value=state.idx;$('prev').disabled=state.idx===0;$('next').disabled=state.idx===state.rows.length-1;
+$('statusLine').textContent=st?'RN / referência: '+st.ref+' · Cota '+fmt(st.z)+' m + ré '+fmt(st.back)+' m = plano de visada '+fmt(st.hi)+' m':'Para obter leituras de mira, abra uma estação na aba Nivelamento.';
+$('cards').innerHTML=[0,6].map(i=>{
+ const mira=st?st.hi-p[i].line:null;
+ const valor=mira===null?'Abra uma estação':mira<0?'Acima da visada':fmt(mira)+' m';
+ return '<div class="card nail"><h3>Prego '+(i===0?'esquerdo':'direito')+'</h3><strong class="nail-value">'+valor+'</strong><small>Cota do prego: '+fmt(p[i].line)+' m</small></div>';
+}).join('')+'<div class="card"><h3>Trena no eixo</h3><div class="value">'+fmt(p[3].h*100,2)+' cm</div><small>abaixo da linha</small></div>';
+$('plot').innerHTML=draw(p);$('points').innerHTML=table(['Medida',...names],[['Posição em relação ao eixo (m)',...p.map(o=>fmt(o.x,2))],['Cota da linha (m)',...p.map(o=>fmt(o.line))],['Topo / prolongamento nas estacas (m)',...p.map(o=>fmt(o.z))],['Linha até o topo (cm)',...p.map(o=>fmt(o.h*100,2))],['Mira-alvo: prego nas estacas, topo nos demais (m)',...p.map((o,i)=>{let h=st&&st.hi-([0,6].includes(i)?o.line:o.z);return st?(h>=0?fmt(h):'Acima da visada'):'—'})]]);
+$('setupStatus').textContent=st?'Estação '+run().steps.length+' · Referência '+st.ref+' · Plano de visada '+fmt(st.hi)+' m':'Nenhuma estação aberta.';$('startGroup').hidden=!!st;$('activeGroup').hidden=!st;
+$('runHistory').innerHTML=state.runs.map((r,i)=>'<div class="panel"><h2>Nivelamento '+(i+1)+'</h2><div class="scroll">'+table(['Estação','Referência','Cota (m)','Vante anterior (m)','Ré (m)','Plano de visada (m)'],r.steps.map((x,j)=>[j+1,x.ref,fmt(x.z),x.fore==null?'—':fmt(x.fore),fmt(x.back),fmt(x.hi)]))+'</div>'+(r.end?'<p>Fechamento em '+esc(r.end.ref)+' · Vante '+fmt(r.end.fore)+' m · Cota obtida '+fmt(r.end.got)+' m · Conhecida '+fmt(r.end.z)+' m · Erro (obtida − conhecida): <b>'+fmt(r.end.error*1000,1)+' mm</b>'+(r.end.tol==null?'':' · Tolerância ±'+fmt(r.end.tol,1)+' mm · '+(dentro(r.end)?'<b class="ok">Dentro da tolerância</b>':'<b class="bad">FORA DA TOLERÂNCIA — refaça o nivelamento</b>'))+'</p>':'')+'</div>').join('');
+const u=ultimoRegistro();$('undoGroup').hidden=!u;if(u)$('undoRun').textContent='Desfazer '+u.texto;$('undoObs').disabled=$('undoObsSec').disabled=!state.obs.length;
+$('book').innerHTML=state.obs.length?table(headers,state.obs.slice().reverse().map(exportRow)):'Nenhuma leitura registrada.';$('info').textContent=state.name;$('extent').textContent=state.rows.length+' seções · km '+state.rows[0].k+' a '+state.rows.at(-1).k;preview()}
+function obs(){const method=$('method').value,pt=Number($('point').value),p=section(row())[pt],actual=num('reading',true);let target,delta,st=setup();if(method==='trena'){target=p.h*100;delta=actual-target}else{if(!st)err('Abra uma estação de nível para usar a mira.');target=st.hi-(method==='prego'?p.line:p.z);if(target<0)err('O alvo está acima do plano de visada. Reposicione o nível.');delta=(actual-target)*100}
+return {when:now(),km:row().k,method,pt,actual,target,delta,run:run()?state.runs.length:null,step:run()?.steps.length??null,hi:method==='trena'?null:st.hi}}
+function dentro(end){return Math.abs(end.error*1000)<=end.tol+1e-9}
+function avisos(o){let a=[];if(Math.abs(o.delta)>LIM_DIF_CM)a.push('A leitura difere '+fmt(Math.abs(o.delta),2)+' cm do alvo. Confira se não houve erro de digitação.');if(o.method!=='trena'&&o.actual>MIRA_MAX)a.push('A leitura passa de '+fmt(MIRA_MAX,0)+' m, o tamanho da mira.');return a}
+async function conferirMira(lista){const altas=lista.filter(([,v])=>v>MIRA_MAX);return !altas.length||await perguntar(altas.map(([n,v])=>n+' de '+fmt(v)+' m passa de '+fmt(MIRA_MAX,0)+' m, o tamanho da mira.').join('\n')+'\n\nRegistrar mesmo assim?')}
+function direction(o){if(Math.abs(o.delta)<.000001)return 'Na cota';if(Math.abs(o.delta)<=TOL_COTA_CM+1e-9)return 'Na cota ('+(o.delta>0?'+':'−')+fmt(Math.abs(o.delta),2)+' cm)';return (o.method==='prego'?(o.delta>0?'Subir marca':'Baixar marca'):(o.delta>0?'Complementar':'Baixar'))+' '+fmt(Math.abs(o.delta),2)+' cm'}
+function preview(){if(!$('reading').value){$('preview').textContent='';return}try{let o=obs(),w=avisos(o);$('preview').textContent='Alvo '+fmt(o.target,o.method==='trena'?2:3)+(o.method==='trena'?' cm':' m')+' · '+direction(o)+(w.length?' · Atenção: '+w.join(' '):'')}catch(e){$('preview').textContent=e.message}}
+const headers=['Data e hora','km','Método','Ponto','Unid.','Alvo','Observado','Resultado','Nivelamento / estação','Plano de visada (m)'];
+function exportRow(o){let d=o.method==='trena'?2:3;return [new Date(o.when).toLocaleString('pt-BR'),o.km,o.method,names[o.pt],d===2?'cm':'m',fmt(o.target,d),fmt(o.actual,d),direction(o),o.run?o.run+' / '+o.step:'—',o.hi==null?'—':fmt(o.hi)]}
+function tab(id){activeTab=id;for(const b of document.querySelectorAll('[data-tab]')){let active=b.dataset.tab===id;b.classList.toggle('active',active);$(b.dataset.tab).hidden=!active}render()}
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>tab(b.dataset.tab);
+function select(i){state.idx=i;$('reading').value='';persist();render()}
+$('station').onchange=e=>select(+e.target.value);act('prev',()=>select(state.idx-1));act('next',()=>select(state.idx+1));
+$('method').onchange=()=>{$('reading').value='';pts()};$('point').onchange=()=>{$('reading').value='';preview()};$('reading').oninput=preview;
+act('saveReading',async()=>{let o=obs(),w=avisos(o);if(w.length&&!await perguntar(w.join('\n')+'\n\nRegistrar mesmo assim?','Registrar'))return;state.obs.push(o);$('reading').value='';persist();render();msg('Leitura registrada · km '+o.km+' · '+names[o.pt]+' · '+direction(o))});
+function clean(...ids){for(const id of ids)$(id).value=''}
+act('start',async()=>{if(run())err('Estação já aberta.');let ref=name('rn'),z=num('elev'),back=num('back',true);if(!await conferirMira([['A ré',back]]))return;state.runs.push({steps:[{ref,z,back,hi:z+back,when:now()}]});clean('rn','elev','back');persist();tab('sec');msg('Estação aberta.')});
+act('move',async()=>{let ref=name('pm'),fore=num('fore',true),back=num('newback',true),z=setup().hi-fore;if(!await conferirMira([['A vante',fore],['A nova ré',back]]))return;run().steps.push({ref,fore,z,back,hi:z+back,when:now()});clean('pm','fore','newback','reading');persist();render();msg('Nova estação aberta no ponto '+ref+'.')});
+act('closeRun',async()=>{let ref=name('frn'),z=num('felev'),fore=num('ffore',true),tol=num('ftol',true),got=setup().hi-fore;if(!await conferirMira([['A vante final',fore]]))return;const end={ref,z,fore,got,error:got-z,tol,when:now()};run().end=end;clean('frn','felev','ffore','reading');persist();render();
+ const e='erro de '+fmt(end.error*1000,1)+' mm, tolerância ±'+fmt(tol,1)+' mm';msg(dentro(end)?'Fechamento registrado: '+e+'. Dentro da tolerância.':'Fechamento FORA DA TOLERÂNCIA: '+e+'. Confira as leituras e refaça o nivelamento. Se foi erro de digitação, use "Desfazer".')});
+// Desfazer registros
+function ultimoRegistro(){const r=lastRun();if(!r)return null;const n=state.runs.length;if(r.end)return {tipo:'fechamento',texto:'o fechamento em '+r.end.ref,desfazer:()=>{delete r.end}};const j=r.steps.length,st=r.steps[j-1];return {tipo:'estacao',run:n,step:j,texto:j>1?'a mudança no ponto '+st.ref+' (estação '+j+')':'a abertura na RN '+st.ref+' (nivelamento '+n+')',desfazer:()=>{if(j>1)r.steps.pop();else state.runs.pop()}}}
+act('undoRun',async()=>{const u=ultimoRegistro();if(!u)err('Não há registro de nivelamento para desfazer.');if(u.tipo==='estacao'){const k=state.obs.filter(o=>o.run===u.run&&o.step===u.step&&o.method!=='trena').length;if(k)err('Há '+k+' leitura(s) de mira feita(s) nesta estação. Apague essas leituras na caderneta antes de desfazer a estação.')}if(!await perguntar('Desfazer '+u.texto+'?','Desfazer'))return;u.desfazer();persist();render();msg('Desfeito: '+u.texto+'.')});
+async function apagarLeitura(){const o=state.obs.at(-1);if(!o)err('Não há leitura para apagar.');const d=o.method==='trena'?2:3;if(!await perguntar('Apagar a última leitura?\n\nkm '+o.km+' · '+names[o.pt]+' · '+o.method+' · observado '+fmt(o.actual,d)+(d===2?' cm':' m'),'Apagar'))return;state.obs.pop();persist();render();msg('Leitura apagada · km '+o.km+' · '+names[o.pt]+'.')}
+act('undoObs',apagarLeitura);act('undoObsSec',apagarLeitura);
+act('csv',()=>{if(!state.obs.length)err('Nenhuma leitura para exportar.');const quote=t=>'"'+String(t).replace(/"/g,'""')+'"';return dl('caderneta.csv','\ufeff'+[headers,...state.obs.map(exportRow)].map(line=>line.map(quote).join(';')).join('\r\n'),'text/csv;charset=utf-8')});
+act('print',()=>window.print());act('backup',()=>dl('nivelamento-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(state,null,2),'application/json'));
+async function replace(s){if(!await perguntar('Substituir o projeto e a caderneta deste aparelho? Faça uma cópia JSON se quiser conservar os dados atuais.','Substituir'))return;state=s;clean('reading','pm','fore','back','newback','rn','elev','frn','felev','ffore');persist();options();pts();tab('sec');msg('Projeto carregado.')}
+$('restore').onchange=async e=>{try{let file=e.target.files[0];if(file)await replace(validate(JSON.parse(await file.text())))}catch(ex){msg(ex.message)}finally{e.target.value=''}};
+
+function planoPreview(){
+ let info='Cota do plano de visada = cota da RN + leitura de ré.';
+ if($('elev').value.trim() && $('back').value.trim()){
+  try{let z=num('elev'),b=num('back',true);info='Cota do plano de visada: '+fmt(z)+' + '+fmt(b)+' = '+fmt(z+b)+' m';}catch(e){info=e.message}
+ }
+ $('planoPreview').textContent=info;
+}
+$('elev').oninput=$('back').oninput=planoPreview;
+
+function mobilePoint(){
+ const i=Number($('mobilePoint').value),a=section(row())[i],nail=i===0||i===6;
+ const target=setup()?setup().hi-(nail?a.line:a.z):null;
+ let pairs=[['Posição desde o eixo',fmt(a.x,2)+' m'],['Cota da linha',fmt(a.line)+' m'],[nail?'Cota teórica prolongada':'Cota do topo',fmt(a.z)+' m'],['Linha até o topo',fmt(a.h*100,2)+' cm'],[nail?'Mira no prego':'Mira no topo',target===null?'Abra uma estação':target<0?'Acima da visada':fmt(target)+' m']];
+ $('mobileData').innerHTML=pairs.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');
+}
+$('mobilePoint').replaceChildren(...names.map((n,i)=>new Option(n,i)));$('mobilePoint').onchange=mobilePoint;
+const narrow=matchMedia('(max-width:760px)');narrow.addEventListener('change',()=>render());
+
+options();pts();tab(setup()?'sec':'niv');planoPreview();
+
+async function readNote(file){
+ if(file.size>16000000)err('Arquivo excede o limite de 16 MB.');
+ const buf=await file.arrayBuffer(),v=new DataView(buf),u=new Uint8Array(buf),get16=i=>v.getUint16(i,true),get32=i=>v.getUint32(i,true),decoder=new TextDecoder(),parts=new Map();
+ let e=u.length-22;while(e>=Math.max(0,u.length-65557)&&get32(e)!==0x06054b50)e--;
+ if(e<0||get32(e)!==0x06054b50)err('Arquivo XLSX inválido.');
+ let pos=get32(e+16);for(let i=0;i<get16(e+10);i++){if(get32(pos)!==0x02014b50)err('Arquivo ZIP inválido.');let n=get16(pos+28),path=decoder.decode(u.subarray(pos+46,pos+46+n));parts.set(path,{len:get32(pos+20),out:get32(pos+24),method:get16(pos+10),off:get32(pos+42)});pos+=46+n+get16(pos+30)+get16(pos+32)}
+ async function xml(path){let a=parts.get(path);if(!a||a.out>16000000)err('Estrutura da planilha incompatível.');let start=a.off+30+get16(a.off+26)+get16(a.off+28),bytes=u.subarray(start,start+a.len);
+ if(a.method!==0){if(a.method!==8||!window.DecompressionStream)err('Este navegador não suporta a importação XLSX. Use Edge ou Chrome.');const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')),reader=stream.getReader(),chunks=[];let size=0;while(true){let t=await reader.read();if(t.done)break;size+=t.value.length;if(size>16000000||size>a.out){await reader.cancel();err('XML excede o limite.')}chunks.push(t.value)}bytes=await new Blob(chunks).arrayBuffer()}
+ let doc=new DOMParser().parseFromString(decoder.decode(bytes),'application/xml');if(doc.querySelector('parsererror'))err('XML inválido.');return doc}
+ let strings=[];if(parts.has('xl/sharedStrings.xml'))strings=Array.from((await xml('xl/sharedStrings.xml')).getElementsByTagName('si'),el=>el.textContent);
+ let matches=[];for(let path of parts.keys()){if(!/^xl\/worksheets\/sheet\d+\.xml$/.test(path))continue;let doc=await xml(path),cells=new Map();for(const c of doc.getElementsByTagName('c')){let val=c.getElementsByTagName('v')[0]?.textContent;const typ=c.getAttribute('t');if(typ==='s')val=strings[+val];else if(typ==='inlineStr')val=c.textContent;else if(typ!=='str'&&val!=null)val=Number(val);cells.set(c.getAttribute('r'),val)}
+ if(!String(cells.get('J7')).toUpperCase().includes('PREGO')||!String(cells.get('X7')).toUpperCase().includes('PREGO'))continue;
+ let rows=[];for(const rr of doc.getElementsByTagName('row')){let id=rr.getAttribute('r'),k=cells.get('B'+id);if(+id<8||k==null||k==='')continue;if(!/^\d+\+\d+(?:[.,]\d+)?$/.test(k))err('Identificação de estaca incompatível na linha '+id);let val=c=>{let n=cells.get(c+id);if(!Number.isFinite(n))err('Número ausente ou inválido em '+c+id);return n};let row={k:String(k),l:val('K'),r:val('W'),z:val('P'),il:val('O'),ir:val('U')},p=section(row);
+ for(const [col,target] of Object.entries({C:1.2,AE:1.2,L:.30,V:.30,M:row.l,S:row.r,E:-p[2].x,AC:p[4].x,J:p[0].line,X:p[6].line,N:p[0].z,T:p[6].z,H:p[2].z,Z:p[4].z,G:p[2].h,R:p[3].h,AA:p[4].h})){if(Math.abs(val(col)-target)>.00051)err('Geometria divergente em '+col+id+'. Confira a nota e o gabarito.')}rows.push(row)}
+ validRows(rows);matches.push(rows)}
+ if(matches.length!==1)err('Use um arquivo com uma única aba de nota no layout ERS-483.');return fresh(matches[0],file.name.replace(/\.xlsx$/i,''))}
+$('xlsx').onchange=async e=>{try{let file=e.target.files[0];if(file)await replace(await readNote(file))}catch(ex){msg('Importação: '+ex.message)}finally{e.target.value=''}};
+
+// Versão publicada no claude.ai: guarda os dados na conta da pessoa (privado) e baixa arquivos.
+// No arquivo aberto direto no PC não existe window.claude, e nada aqui roda.
+let nuvemCol=null,nuvemEnviado=new Map(),nuvemFila=Promise.resolve();
+function nuvemAviso(t){$('storage').textContent=t}
+function nuvemDocs(s){
+ const m=new Map(),limpo=v=>JSON.parse(JSON.stringify(v));
+ m.set('projeto',limpo({name:s.name,rows:s.rows,idx:s.idx,salvoEm:s.salvoEm||''}));
+ s.runs.forEach((r,i)=>m.set('run-'+String(i+1).padStart(4,'0'),limpo({i,...r})));
+ for(const o of s.obs)m.set('obs-'+String(o.when).replace(/\D/g,''),limpo(o));
+ return m}
+function nuvemEnviar(){
+ if(!nuvemCol)return;
+ const docs=nuvemDocs(state);nuvemAviso('Salvando na sua conta…');
+ nuvemFila=nuvemFila.then(async()=>{
+  try{
+   for(const [k,v] of docs){const j=JSON.stringify(v);if(nuvemEnviado.get(k)!==j){await nuvemCol.doc(k).set(v);nuvemEnviado.set(k,j)}}
+   for(const k of [...nuvemEnviado.keys()])if(!docs.has(k)){await nuvemCol.doc(k).delete();nuvemEnviado.delete(k)}
+   nuvemAviso('Salvo na sua conta claude.ai e neste aparelho.')
+  }catch(e){
+   const c=e&&e.code;
+   nuvemAviso(c==='quota_exceeded'?'A conta ficou sem espaço para este projeto. Dados salvos só neste aparelho: baixe a cópia JSON.':
+    c==='invalid_argument'?'O projeto é grande demais para a conta. Dados salvos só neste aparelho: baixe a cópia JSON.':
+    'Sem conexão com a conta agora. Dados salvos neste aparelho; serão enviados na próxima gravação.')}
+ })}
+(async()=>{
+ if(!window.claude||typeof window.claude.use!=='function')return;
+ $('print').hidden=true;                      // impressão é bloqueada no claude.ai
+ nuvemAviso('Conectando à sua conta claude.ai…');
+ const usar=n=>window.claude.use(n).catch(()=>null);
+ const [db,user,downloads]=await Promise.all([usar('db'),usar('user'),usar('downloads')]);
+ if(downloads)baixarNuvem=async(file,text)=>{
+  try{await downloads.save({filename:file,data:text});msg('Arquivo '+file+' entregue para salvar.')}
+  catch(e){const c=e&&e.code;if(c==='declined')return;
+   if(c==='host_unavailable')err('O app do Claude não salva arquivos neste celular. Abra esta página pelo Chrome para baixar.');
+   if(c==='rate_limited')err('Já há um download esperando sua resposta. Tente de novo em instantes.');
+   err('Não foi possível baixar o arquivo.')}};
+ else{for(const id of ['csv','backup'])$(id).hidden=true}
+ if(!db||!user){nuvemAviso('Sem acesso à conta: dados salvos só neste aparelho.');return}
+ let id=null;try{id=await user.id()}catch{}
+ if(!id){nuvemAviso('Entre na sua conta claude.ai para guardar os dados nela. Por enquanto, só neste aparelho.');return}
+ const col=db.collection('data/users/'+id);
+ // Lê o que já está na conta; só confia numa leitura confirmada pelo servidor
+ let snap=null;
+ for(let t=0;t<6&&!(snap&&!snap.metadata.fromCache);t++){
+  try{snap=await Promise.race([col.get(),new Promise((_,r)=>setTimeout(()=>r({code:'tempo'}),10000))])}
+  catch(e){if(e&&(e.code==='invalid_argument'||e.code==='revoked'||e.code==='not_granted'))break}
+  if(!snap||snap.metadata.fromCache)await new Promise(r=>setTimeout(r,5000))}
+ if(!snap||snap.metadata.fromCache){nuvemAviso('Sem conexão com a conta: dados salvos só neste aparelho. Quando tiver sinal, recarregue a página.');return}
+ // Cópia profunda: o que vem da conta chega congelado e não pode ser alterado
+ const docs=new Map(snap.docs.map(d=>[d.id,JSON.parse(JSON.stringify(d.data()))]));
+ let daConta=null;
+ const p=docs.get('projeto');
+ if(p){try{
+  const runs=[...docs].filter(([k])=>k.startsWith('run-')).sort(([a],[b])=>a<b?-1:1).map(([,v])=>{const r=JSON.parse(JSON.stringify(v));delete r.i;return r});
+  const obs=[...docs].filter(([k])=>k.startsWith('obs-')).sort(([a],[b])=>a<b?-1:1).map(([,v])=>JSON.parse(JSON.stringify(v)));
+  daConta=validate({version:1,name:p.name,rows:JSON.parse(JSON.stringify(p.rows)),idx:p.idx,salvoEm:p.salvoEm,runs,obs})
+ }catch(e){nuvemAviso('Os dados da conta não puderam ser lidos ('+e.message+'). Usando os dados deste aparelho.');return}}
+ for(const [k,v] of docs)nuvemEnviado.set(k,JSON.stringify(v));
+ nuvemCol=col;aoGravarNuvem=nuvemEnviar;
+ const local=state,localMexido=!!local.salvoEm;
+ if(daConta&&(!localMexido||String(daConta.salvoEm||'')>=String(local.salvoEm))){
+  state=daConta;try{localStorage.setItem(key,JSON.stringify(state))}catch{}
+  options();pts();render();nuvemAviso('Dados carregados da sua conta claude.ai.')
+ }else if(localMexido)nuvemEnviar();   // o aparelho tem dados mais novos: envia
+ else nuvemAviso('Conectado à sua conta. As leituras serão guardadas nela.')
+})();
+</script><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})</script></html>
