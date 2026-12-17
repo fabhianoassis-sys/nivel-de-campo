@@ -1,5 +1,5 @@
 // Guarda o Nível de Campo no aparelho para funcionar sem internet
-const VERSAO = 'nivel-1b3dee8493';
+const VERSAO = 'nivel-3ce16f4b1f';
 const ARQUIVOS = ['./', 'index.html', 'manifest.webmanifest', 'icone-180.png', 'icone-192.png', 'icone-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSAO)
